@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdaptiveAI Pro X</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{background:#050510;color:#fff;overflow-x:hidden;}
+body::before{content:"";position:fixed;width:200%;height:200%;background:radial-gradient(circle at 20% 30%,#00f5ff22,transparent),radial-gradient(circle at 80% 70%,#8a2eff22,transparent),radial-gradient(circle at 50% 50%,#0044ff11,transparent);animation:move 25s linear infinite;z-index:-1;}
+@keyframes move{0%{transform:translate(0,0);}50%{transform:translate(-20%,-15%);}100%{transform:translate(0,0);}}
+nav{display:flex;justify-content:space-between;padding:20px 60px;position:fixed;width:100%;backdrop-filter:blur(15px);z-index:1000;}
+nav h1{background:linear-gradient(90deg,#00f5ff,#8a2eff);-webkit-background-clip:text;color:transparent;}
+nav ul{display:flex;gap:25px;list-style:none;}
+nav li{opacity:.7;cursor:pointer;}
+nav li:hover{color:#00f5ff;opacity:1;}
+.hero{height:100vh;display:flex;justify-content:center;align-items:center;text-align:center;padding:20px;}
+.hero h1{font-size:3.8rem;background:linear-gradient(90deg,#00f5ff,#8a2eff,#0044ff);-webkit-background-clip:text;color:transparent;}
+.hero p{opacity:.7;margin-top:10px;}
+.typing{color:#00f5ff;margin-top:15px}
+.btn{margin:10px;padding:14px 28px;border-radius:40px;border:none;background:linear-gradient(90deg,#00f5ff,#8a2eff);cursor:pointer;font-weight:600;transition:.3s;color:#fff;}
+.btn:hover{transform:scale(1.08);box-shadow:0 0 25px #00f5ff;}
+section{padding:100px 60px;opacity:0;transform:translateY(40px);transition:1s;}
+section.show{opacity:1;transform:translateY(0);}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px;}
+.card{background:rgba(255,255,255,0.05);padding:25px;border-radius:20px;backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,0.08);transition:.3s;}
+.card:hover{transform:translateY(-10px) scale(1.02);border:1px solid #00f5ff;box-shadow:0 0 30px #00f5ff33;}
+.upload{border:2px dashed #00f5ff55;padding:50px;text-align:center;border-radius:20px;transition:.3s;cursor:pointer;}
+.upload:hover{border-color:#00f5ff;box-shadow:0 0 20px #00f5ff44;}
+.timeline{border-left:2px solid #00f5ff;padding-left:20px;}
+.step{margin-bottom:15px;opacity:.6;}
+.step.active{color:#00f5ff;opacity:1;font-weight:600;}
+.skill{margin:15px 0;}
+.bar{height:8px;background:#111;border-radius:10px;overflow:hidden;}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#00f5ff,#8a2eff);transition:2s;}
+.roadmap{display:flex;gap:20px;overflow-x:auto;}
+.road{min-width:220px;padding:20px;border-radius:15px;background:rgba(255,255,255,0.05);border:1px solid #ffffff10;}
+.dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;}
+.metric{padding:20px;border-radius:15px;background:rgba(255,255,255,0.05);text-align:center;}
+.metric h3{color:#00f5ff}
+.testimonial{font-style:italic;opacity:.8;}
+footer{text-align:center;padding:30px;opacity:.5;}
+@media(max-width:768px){nav{padding:15px 20px;}section{padding:80px 20px;}.hero h1{font-size:2.5rem;}}
+</style>
+</head>
+<body>
+<nav>
+<h1>AdaptiveAI</h1>
+<ul><li>Product</li><li>AI Engine</li><li>Dashboard</li></ul>
+</nav>
+
+<section class="hero show">
+<div>
+<h1>AI-Powered Onboarding</h1>
+<p>From Resume → Skill Intelligence → Career Growth</p>
+<div class="typing" id="typing"></div>
+<button class="btn" onclick="uploadResume()">Upload Resume</button>
+<button class="btn">View Dashboard</button>
+</div>
+</section>
+
+<section>
+<h2>🚀 Problem → Solution → Impact</h2>
+<div class="grid">
+<div class="card">Manual onboarding wastes weeks</div>
+<div class="card">AI analyzes resumes instantly</div>
+<div class="card">Generates personalized roadmap</div>
+</div>
+</section>
+
+<section>
+<h2>📤 Upload Resume</h2>
+<div class="upload" onclick="uploadResume()">Drag & Drop Resume or Click to Upload</div>
+</section>
+
+<section>
+<h2>🤖 AI Processing</h2>
+<div class="timeline">
+<div class="step active" id="s1">Uploading...</div>
+<div class="step" id="s2">Parsing...</div>
+<div class="step" id="s3">Extracting Skills...</div>
+<div class="step" id="s4">Matching Role...</div>
+<div class="step" id="s5">Generating Plan...</div>
+</div>
+</section>
+
+<section>
+<h2>🧠 AI Insights</h2>
+<div class="grid" id="insights">
+<div class="card">⚠ Skill Gap: System Design</div>
+<div class="card">💪 Strength: Python</div>
+<div class="card">🚀 Recommend: Backend + Cloud</div>
+</div>
+</section>
+
+<section>
+<h2>📊 Skill Analysis</h2>
+<div class="skill">Python<div class="bar"><div class="fill" data-width="85%"></div></div></div>
+<div class="skill">ML<div class="bar"><div class="fill" data-width="65%"></div></div></div>
+<div class="skill">System Design<div class="bar"><div class="fill" data-width="40%"></div></div></div>
+</section>
+
+<section>
+<h2>🧭 Learning Roadmap</h2>
+<div class="roadmap" id="roadmap">
+<div class="road">Week 1: Backend Basics</div>
+<div class="road">Week 2: APIs</div>
+<div class="road">Week 3: Databases</div>
+<div class="road">Week 4: System Design</div>
+</div>
+</section>
+
+<section>
+<h2>📊 Dashboard Preview</h2>
+<div class="dashboard">
+<div class="metric"><h3>92%</h3>Match Score</div>
+<div class="metric"><h3>70%</h3>Faster Learning</div>
+<div class="metric"><h3>55%</h3>Efficiency Boost</div>
+</div>
+</section>
+
+<section>
+<h2>💬 What Users Say</h2>
+<div class="card testimonial">"This AI completely transformed how I prepare for jobs."</div>
+</section>
+
+<footer>© 2026 AdaptiveAI Pro X</footer>
+
+<script>
+  const SERVER_URL = "https://adaptive-ai.onrender.com";
+const lines=["Analyzing Resume → Mapping Skills → Generating AI Roadmap...","Powering your career with intelligence...","Upload your resume to get started!"];
+let li=0,ci=0,del=false;
+function type(){const el=document.getElementById("typing");if(!el)return;const line=lines[li];el.textContent=del?line.substring(0,ci--):line.substring(0,ci++);if(!del&&ci>line.length){del=true;setTimeout(type,1500);return;}if(del&&ci<0){del=false;li=(li+1)%lines.length;}setTimeout(type,del?40:80);}
+type();
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show");});},{threshold:0.1});
+document.querySelectorAll("section").forEach(s=>obs.observe(s));
+document.querySelectorAll(".fill").forEach(f=>{const o=new IntersectionObserver(e=>{if(e[0].isIntersecting)f.style.width=f.dataset.width;});o.observe(f);});
+
+async function uploadResume(){
+  const input=document.createElement("input");
+  input.type="file";
+  input.accept=".pdf,.doc,.docx,.txt";
+  input.onchange=async function(){
+    const file=input.files[0];
+    if(!file)return;
+    ["s1","s2","s3","s4","s5"].forEach((id,i)=>{setTimeout(()=>document.getElementById(id).classList.add("active"),i*500);});
+    const formData=new FormData();
+    formData.append("file",file);
+    try{
+      const res=await fetch("https://adaptive-ai.onrender.com/upload",{method:"POST",body:formData});
+      const data=await res.json();
+      console.log("SUCCESS:",data);
+      document.getElementById("roadmap").innerHTML=data.roadmap.map(x=>`<div class="road">${x}</div>`).join("");
+      document.getElementById("insights").innerHTML=data.skills.map(s=>`<div class="card">✅ ${s}</div>`).join("");
+      alert("✅ Done!\nRole: "+data.role+"\nSkills: "+data.skills.join(", "));
+    }catch(err){
+      console.error(err);
+      alert("❌ Server waking up. Try again in 30 seconds.");
+    }
+  };
+  input.click();
+}
+</script>
+</body>
+</html>
